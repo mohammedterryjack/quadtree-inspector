@@ -16,9 +16,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("image")
     ap.add_argument("--classes", required=True, help="comma-separated, e.g. crack,scratch,dent")
-    ap.add_argument("--backend", choices=["detect", "decide", "jev"], default="detect")
+    ap.add_argument("--backend", choices=["detect", "decide", "jev", "sam3"], default="detect")
     ap.add_argument("--prompt", default=None, help="decide: {classes}; jev: {cls} {where} {depth} {listing}")
-    ap.add_argument("--annotations", default=None, help="jev: JSON with annotations[].bbox (x0,y0,x1,y1 px)")
+    ap.add_argument("--annotations", default=None, help="jev/sam3: JSON with annotations[].bbox (x0,y0,x1,y1 px)")
     ap.add_argument("--out", default="out.png")
     ap.add_argument("--max-depth", type=int, default=3)
     ap.add_argument("--min-size", type=int, default=64)
@@ -33,16 +33,20 @@ def main() -> None:
     a = ap.parse_args()
     if a.prompt is not None and a.backend == "detect":
         ap.error("--prompt does not apply to --backend detect (Mirage detection has no text prompt)")
-    if (a.annotations is None) != (a.backend != "jev"):
-        ap.error("--annotations is required for --backend jev and only used by it")
+    if a.prompt is not None and a.backend == "sam3":
+        ap.error("--prompt does not apply to --backend sam3 (detector matching has no text prompt)")
+    if (a.backend in ("jev", "sam3")) != (a.annotations is not None):
+        ap.error("--annotations is required for --backend jev/sam3 and only used by them")
     classes = [c.strip() for c in a.classes.split(",") if c.strip()]
     if not classes:
         ap.error("--classes is empty")
     annotations = None
-    if a.backend == "jev":
+    if a.backend in ("jev", "sam3"):
         doc = json.loads(Path(a.annotations).read_text())
         annotations = [[float(v) for v in x["bbox"]] for x in doc["annotations"]]
-        kw = dict(backend="jev", prompt=a.prompt)
+        kw: dict[str, object] = dict(backend=a.backend)
+        if a.backend == "jev":
+            kw["prompt"] = a.prompt
     else:
         kw = dict(backend=a.backend, min_score=a.min_score, fill=a.fill, confidence=a.confidence)
         if a.prompt is not None:

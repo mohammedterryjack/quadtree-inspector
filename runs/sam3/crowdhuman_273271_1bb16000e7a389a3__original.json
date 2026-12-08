@@ -1,0 +1,549 @@
+{
+ "row": {
+  "variant": "crowdhuman_273271_1bb16000e7a389a3__original",
+  "nodes": 21,
+  "depth": 2,
+  "PASS": 16,
+  "FAIL": 0,
+  "MORE": 5,
+  "UNDECIDED": 0,
+  "wall_s": 0.0,
+  "broken_area_FAIL_pct": null,
+  "clean_area_PASS_pct": 100.0,
+  "undecided_area_pct": 0.0,
+  "break_recall": null,
+  "auc": null
+ },
+ "gt": [],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "bbox": [
+    0,
+    0,
+    660,
+    440
+   ],
+   "depth": 0,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: SAM3 compare: 5 annotations vs 5 detections, error_score 0.00",
+   "latency_ms": 0.1,
+   "at_limit": false,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 5,
+    "detections_in_crop": 5,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "bbox": [
+    0,
+    0,
+    330,
+    220
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: SAM3 compare: 3 annotations vs 3 detections, error_score 0.00",
+   "latency_ms": 0.1,
+   "at_limit": false,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 3,
+    "detections_in_crop": 3,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "bbox": [
+    330,
+    0,
+    660,
+    220
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: SAM3 compare: 2 annotations vs 2 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": false,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 2,
+    "detections_in_crop": 2,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "bbox": [
+    0,
+    220,
+    330,
+    440
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: SAM3 compare: 3 annotations vs 3 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": false,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 3,
+    "detections_in_crop": 3,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "bbox": [
+    330,
+    220,
+    660,
+    440
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: SAM3 compare: 3 annotations vs 3 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": false,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 3,
+    "detections_in_crop": 3,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 5,
+   "parent": 1,
+   "bbox": [
+    0,
+    0,
+    165,
+    110
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 6,
+   "parent": 1,
+   "bbox": [
+    165,
+    0,
+    330,
+    110
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 7,
+   "parent": 1,
+   "bbox": [
+    0,
+    110,
+    165,
+    220
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 8,
+   "parent": 1,
+   "bbox": [
+    165,
+    110,
+    330,
+    220
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 9,
+   "parent": 2,
+   "bbox": [
+    330,
+    0,
+    495,
+    110
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 10,
+   "parent": 2,
+   "bbox": [
+    495,
+    0,
+    660,
+    110
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 11,
+   "parent": 2,
+   "bbox": [
+    330,
+    110,
+    495,
+    220
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 12,
+   "parent": 2,
+   "bbox": [
+    495,
+    110,
+    660,
+    220
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 13,
+   "parent": 3,
+   "bbox": [
+    0,
+    220,
+    165,
+    330
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 14,
+   "parent": 3,
+   "bbox": [
+    165,
+    220,
+    330,
+    330
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 15,
+   "parent": 3,
+   "bbox": [
+    0,
+    330,
+    165,
+    440
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 16,
+   "parent": 3,
+   "bbox": [
+    165,
+    330,
+    330,
+    440
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 17,
+   "parent": 4,
+   "bbox": [
+    330,
+    220,
+    495,
+    330
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 18,
+   "parent": 4,
+   "bbox": [
+    495,
+    220,
+    660,
+    330
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 19,
+   "parent": 4,
+   "bbox": [
+    330,
+    330,
+    495,
+    440
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  },
+  {
+   "id": 20,
+   "parent": 4,
+   "bbox": [
+    495,
+    330,
+    660,
+    440
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 5
+   },
+   "children": []
+  }
+ ]
+}
