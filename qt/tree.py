@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass, field, asdict
 from PIL import Image, ImageOps
 
-from .agent import JevAgent, MirageAgent
+from .agent import JevAgent, MirageAgent, Sam3Agent
 
 Box = tuple[int, int, int, int]
 
@@ -55,7 +55,13 @@ def _init(path, agent_kwargs, classes, engine_threads=None, annotations=None):
         import cactus
         cactus.set_threads(engine_threads)
     kw = dict(agent_kwargs)
-    agent = JevAgent(**kw) if kw.pop("backend") == "jev" else MirageAgent(**agent_kwargs)
+    backend = kw.pop("backend")
+    if backend == "jev":
+        agent = JevAgent(**kw)
+    elif backend == "sam3":
+        agent = Sam3Agent(**kw, image_path=path)
+    else:
+        agent = MirageAgent(**agent_kwargs)
     _ctx.update(agent=agent, image=load_image(path), classes=classes, annotations=annotations)
 
 
@@ -83,6 +89,8 @@ def run_tree(path: str, classes: list[str], agent_kwargs: dict, *, max_depth: in
     nodes, level = [root], [root]
     t0 = time.perf_counter()
     if workers == 1 and reuse_agent is not None:   # eval loops: keep one loaded model
+        if hasattr(reuse_agent, "set_image"):
+            reuse_agent.set_image(path)
         _ctx.update(agent=reuse_agent, image=load_image(path), classes=classes, annotations=annotations)
         pool, mapper = None, map
     elif workers == 1:

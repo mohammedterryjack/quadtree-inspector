@@ -10,8 +10,14 @@ from __future__ import annotations
 import math
 import os
 import time
+import base64
+import io
+import json
+import urllib.request
 from dataclasses import dataclass
 from typing import Literal
+
+from PIL import Image, ImageOps
 
 os.environ.setdefault("CACTUS_TELEMETRY", "0")
 
@@ -118,6 +124,145 @@ class MirageAgent:
         if field.get("value") is None or p[best] < self.confidence:
             return "MORE_DETAIL", None, "uncertain: " + why
         return ("PASS", None, why) if best == "none" else ("FAIL", best, why)
+
+
+def _box_area(b) -> float:
+    return max(0.0, float(b[2]) - float(b[0])) * max(0.0, float(b[3]) - float(b[1]))
+
+
+def _box_inter(a, b) -> float:
+    return max(0.0, min(float(a[2]), float(b[2])) - max(float(a[0]), float(b[0]))) * \
+        max(0.0, min(float(a[3]), float(b[3])) - max(float(a[1]), float(b[1])))
+
+
+def _box_iou(a, b) -> float:
+    inter = _box_inter(a, b)
+    return inter / max(1e-9, _box_area(a) + _box_area(b) - inter)
+
+
+def _clip_box(b, crop_box):
+    return [max(float(b[0]), crop_box[0]), max(float(b[1]), crop_box[1]),
+            min(float(b[2]), crop_box[2]), min(float(b[3]), crop_box[3])]
+
+
+class Sam3Agent:
+    """Annotation-vs-detector judge using the already-running local SAM3 sidecar.
+
+    It runs SAM3 once per full image, clips those detections into each quad-tree crop, then compares
+    detector boxes with supplied annotation boxes. Unmatched detector boxes mean a missing annotation;
+    unmatched annotation boxes mean a false, shifted, or too-tight annotation. Borderline disagreements
+    ask for MORE_DETAIL before the hard tree limit turns them into UNDECIDED.
+    """
+
+    _CACHE: dict[str, tuple[int, int, list[list[float]]]] = {}
+
+    def __init__(self, server_url: str = "http://127.0.0.1:8113", min_visible: float = 0.2,
+                 iou_ok: float = 0.25, ann_cover_ok: float = 0.55, det_cover_ok: float = 0.50,
+                 pass_score: float = 0.45, fail_score: float = 0.55, uncertain_depth: int = 3,
+                 image_path: str | None = None):
+        self.server_url = server_url.rstrip("/")
+        self.min_visible = min_visible
+        self.iou_ok = iou_ok
+        self.ann_cover_ok = ann_cover_ok
+        self.det_cover_ok = det_cover_ok
+        self.pass_score = pass_score
+        self.fail_score = fail_score
+        self.uncertain_depth = uncertain_depth
+        self.image_path: str | None = None
+        self.image_size: tuple[int, int] | None = None
+        self.detections: list[list[float]] = []
+        if image_path is not None:
+            self.set_image(image_path)
+
+    def set_image(self, image_path: str) -> None:
+        if self.image_path == image_path:
+            return
+        if image_path in self._CACHE:
+            w, h, boxes = self._CACHE[image_path]
+            self.image_path, self.image_size, self.detections = image_path, (w, h), boxes
+            return
+        t0 = time.perf_counter()
+        with Image.open(image_path) as src:
+            im = ImageOps.exif_transpose(src).convert("RGB")
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=90)
+        body = json.dumps({
+            "meta": {"objects": ["person"]},
+            "frames": [{"frame_id": 0, "data": base64.b64encode(buf.getvalue()).decode("ascii")}],
+        }).encode("utf-8")
+        req = urllib.request.Request(f"{self.server_url}/predict", data=body,
+                                     headers={"content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            res = json.loads(r.read())
+        if not res.get("success"):
+            raise InspectionError(f"SAM3 predict failed: {res.get('error')!r}")
+        frames = res.get("predictions", {}).get("frames")
+        if not isinstance(frames, list) or not frames:
+            raise InspectionError(f"SAM3 returned no frame predictions: {res!r}")
+        boxes = []
+        for b in frames[0].get("boxes", []):
+            boxes.append([float(b["x1"]), float(b["y1"]), float(b["x2"]), float(b["y2"]), float(b["conf"])])
+        self._CACHE[image_path] = (*im.size, boxes)
+        self.image_path, self.image_size, self.detections = image_path, im.size, boxes
+        self.detect_latency_ms = (time.perf_counter() - t0) * 1000
+
+    def _quality(self, a, d) -> tuple[float, dict]:
+        inter = _box_inter(a, d)
+        ann_cov = inter / max(1e-9, _box_area(a))
+        det_cov = inter / max(1e-9, _box_area(d))
+        iou = _box_iou(a, d)
+        ok = iou >= self.iou_ok or (ann_cov >= self.ann_cover_ok and det_cov >= self.det_cover_ok)
+        quality = 1.0 if ok else max(iou / self.iou_ok, min(ann_cov / self.ann_cover_ok, det_cov / self.det_cover_ok))
+        return min(1.0, quality), {"iou": round(iou, 3), "ann_cover": round(ann_cov, 3), "det_cover": round(det_cov, 3)}
+
+    def inspect(self, crop, classes, *, position=(0.5, 0.5), depth=0, annotations=None, origin=(0, 0)) -> Result:
+        if annotations is None:
+            raise InspectionError("sam3 backend needs annotations")
+        if len(classes) != 1 or classes[0].lower() != "person":
+            raise InspectionError(f"sam3 backend currently judges one class, person; got {classes}")
+        if self.image_path is None:
+            raise InspectionError("sam3 backend was not initialised with an image path")
+        t0 = time.perf_counter()
+        ox, oy = origin
+        w, h = crop.size
+        crop_box = [float(ox), float(oy), float(ox + w), float(oy + h)]
+        anns = []
+        for a in annotations:
+            c = _clip_box(a, crop_box)
+            if _box_area(c) >= self.min_visible * max(1e-9, _box_area(a)):
+                anns.append(c)
+        dets = []
+        for d in self.detections:
+            c = _clip_box(d, crop_box)
+            if _box_area(c) >= self.min_visible * max(1e-9, _box_area(d)):
+                dets.append([*c, d[4]])
+
+        issues = []
+        worst_score = 0.0
+        for i, a in enumerate(anns, 1):
+            best = max(((*self._quality(a, d), d[4]) for d in dets), key=lambda x: x[0]) if dets else (0.0, {}, None)
+            score = 1.0 - best[0]
+            worst_score = max(worst_score, score)
+            if score >= self.pass_score:
+                issues.append({"type": "bad_annotation", "annotation": i, "score": round(score, 3),
+                               "best": best[1], "det_conf": None if best[2] is None else round(best[2], 3)})
+        for i, d in enumerate(dets, 1):
+            best = max((self._quality(a, d) for a in anns), key=lambda x: x[0]) if anns else (0.0, {})
+            score = 1.0 - best[0]
+            worst_score = max(worst_score, score)
+            if score >= self.pass_score:
+                issues.append({"type": "missing_annotation", "detection": i, "score": round(score, 3),
+                               "det_conf": round(d[4], 3), "best": best[1]})
+
+        reason = f"SAM3 compare: {len(anns)} annotations vs {len(dets)} detections, error_score {worst_score:.2f}"
+        extra = {"error_score": round(worst_score, 4), "annotations_in_crop": len(anns),
+                 "detections_in_crop": len(dets), "issues": issues[:8], "image_detections": len(self.detections)}
+        latency = (time.perf_counter() - t0) * 1000
+        if worst_score >= self.fail_score:
+            return Result("FAIL", classes[0], reason, latency, extra)
+        if worst_score >= self.pass_score and depth < self.uncertain_depth:
+            return Result("MORE_DETAIL", classes[0], "borderline " + reason, latency, extra)
+        return Result("PASS", None, reason, latency, extra)
 
 
 class JevAgent:

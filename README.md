@@ -11,7 +11,10 @@ Output: the image with PASS (green), FAIL (red + class), UNDECIDED (yellow, "?")
     uv run qtinspect.py examples/road_cracks.jpg --classes "crack,pothole" --out out.png              # detect
     uv run qtinspect.py data/person2-0/widerperson_000810.jpg --classes person --backend jev \
         --annotations data/variants/widerperson_000810__broken.json --max-depth 3 --min-depth 2 --out out.png
+    uv run qtinspect.py data/person2-0/widerperson_000810.jpg --classes person --backend sam3 \
+        --annotations data/variants/widerperson_000810__broken.json --max-depth 3 --min-depth 2 --out out.png
     uv run eval_jev.py --max-depth 3 --min-depth 2 --out-dir runs/jev      # all 18 annotation variants + scores
+    uv run eval_jev.py --backend sam3 --max-depth 3 --min-depth 2 --out-dir runs/sam3
 
 (The script is `qtinspect.py`, not `inspect.py`: a file called `inspect.py` shadows the stdlib module.)
 `--min-depth N` always splits regions above depth N whatever the verdict (a coarse view misses small things).
@@ -73,6 +76,16 @@ first prompt AUC 0.52 (all A), error-question prompt 0.48, swapped letters 0.47 
 Depth-2 crops 0.32 / 0.51. 8-bit model: 0.51 / 0.58. All about chance.
 A 2B VLM can't judge box correctness this way. Next things to try: a bigger VLM, per-box questions
 ("does box 3 tightly contain one person?"), or a detector-vs-annotation comparison.
+
+### `sam3`: annotation-vs-detector judge (`qt/agent.py`)
+Uses the already-running local SAM3 sidecar at `127.0.0.1:8113`; it does not start another model process.
+SAM3 is run once per full image, then each quad-tree crop compares clipped detections with clipped annotation
+boxes. Unmatched annotations are false/shifted/too-tight boxes; unmatched detections are missing annotations.
+Borderline overlap returns MORE_DETAIL until the tree limit, where normal UNDECIDED semantics apply.
+
+Current eval (`uv run eval_jev.py --backend sam3 --max-depth 3 --min-depth 2 --out-dir runs/sam3`):
+broken-region recall 46/51 (90.2%), original clean PASS 89.6%, all clean PASS 90.3%, mean AUC 0.77.
+See `RESULTS.md` for the before/after table and example overlays.
 
 ## Parallelism
 Default is serial. Mirage (detect) already uses all cores per call; process workers (`--workers N

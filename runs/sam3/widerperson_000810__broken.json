@@ -1,0 +1,984 @@
+{
+ "row": {
+  "variant": "widerperson_000810__broken",
+  "nodes": 21,
+  "depth": 2,
+  "PASS": 6,
+  "FAIL": 9,
+  "MORE": 5,
+  "UNDECIDED": 1,
+  "wall_s": 2.9,
+  "broken_area_FAIL_pct": 75.0,
+  "clean_area_PASS_pct": 100.0,
+  "undecided_area_pct": 6.2,
+  "break_recall": "8/8",
+  "auc": 1.0
+ },
+ "gt": [
+  {
+   "kind": "deleted",
+   "bbox": [
+    59.0,
+    147.0,
+    140.0,
+    345.0
+   ]
+  },
+  {
+   "kind": "shrunk",
+   "bbox": [
+    103.0,
+    161.0,
+    163.0,
+    309.0
+   ]
+  },
+  {
+   "kind": "deleted",
+   "bbox": [
+    143.0,
+    167.0,
+    198.0,
+    301.0
+   ]
+  },
+  {
+   "kind": "shifted",
+   "bbox": [
+    344.0,
+    152.0,
+    444.8,
+    332.7
+   ]
+  },
+  {
+   "kind": "shifted",
+   "bbox": [
+    344.8,
+    153.0,
+    442.0,
+    325.9
+   ]
+  },
+  {
+   "kind": "deleted",
+   "bbox": [
+    425.0,
+    147.0,
+    481.0,
+    284.0
+   ]
+  },
+  {
+   "kind": "false_box",
+   "bbox": [
+    285.1668414259246,
+    112.44546646631537,
+    339.1668414259246,
+    245.44546646631537
+   ]
+  },
+  {
+   "kind": "false_box",
+   "bbox": [
+    13.459080498725898,
+    10.595371303437936,
+    67.4590804987259,
+    143.59537130343793
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "bbox": [
+    0,
+    0,
+    538,
+    358
+   ],
+   "depth": 0,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: SAM3 compare: 11 annotations vs 15 detections, error_score 1.00",
+   "latency_ms": 2.9,
+   "at_limit": false,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 11,
+    "detections_in_crop": 15,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 10,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.353
+     },
+     {
+      "type": "bad_annotation",
+      "annotation": 11,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.353
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 0.885,
+      "det_conf": 0.353,
+      "best": {
+       "iou": 0.029,
+       "ann_cover": 0.031,
+       "det_cover": 0.319
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 3,
+      "score": 0.967,
+      "det_conf": 0.317,
+      "best": {
+       "iou": 0.008,
+       "ann_cover": 0.008,
+       "det_cover": 0.223
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 5,
+      "score": 0.553,
+      "det_conf": 0.939,
+      "best": {
+       "iou": 0.112,
+       "ann_cover": 0.163,
+       "det_cover": 0.262
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 9,
+      "score": 1.0,
+      "det_conf": 0.652,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 10,
+      "score": 0.883,
+      "det_conf": 0.957,
+      "best": {
+       "iou": 0.029,
+       "ann_cover": 0.264,
+       "det_cover": 0.032
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "bbox": [
+    0,
+    0,
+    269,
+    179
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: SAM3 compare: 1 annotations vs 1 detections, error_score 1.00",
+   "latency_ms": 0.1,
+   "at_limit": false,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 1,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.652
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 1.0,
+      "det_conf": 0.652,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "bbox": [
+    269,
+    0,
+    538,
+    179
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: SAM3 compare: 2 annotations vs 3 detections, error_score 1.00",
+   "latency_ms": 0.2,
+   "at_limit": false,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 2,
+    "detections_in_crop": 3,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 2,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.317
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 1.0,
+      "det_conf": 0.317,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 3,
+      "score": 1.0,
+      "det_conf": 0.955,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "bbox": [
+    0,
+    179,
+    269,
+    358
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: SAM3 compare: 6 annotations vs 9 detections, error_score 1.00",
+   "latency_ms": 1.0,
+   "at_limit": false,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 6,
+    "detections_in_crop": 9,
+    "issues": [
+     {
+      "type": "missing_annotation",
+      "detection": 3,
+      "score": 0.547,
+      "det_conf": 0.939,
+      "best": {
+       "iou": 0.113,
+       "ann_cover": 0.167,
+       "det_cover": 0.26
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 5,
+      "score": 1.0,
+      "det_conf": 0.652,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 6,
+      "score": 0.864,
+      "det_conf": 0.957,
+      "best": {
+       "iou": 0.034,
+       "ann_cover": 0.264,
+       "det_cover": 0.038
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "bbox": [
+    269,
+    179,
+    538,
+    358
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: SAM3 compare: 4 annotations vs 6 detections, error_score 1.00",
+   "latency_ms": 0.5,
+   "at_limit": false,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 4,
+    "detections_in_crop": 6,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 4,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.353
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 0.883,
+      "det_conf": 0.353,
+      "best": {
+       "iou": 0.029,
+       "ann_cover": 0.031,
+       "det_cover": 0.394
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 2,
+      "score": 0.967,
+      "det_conf": 0.317,
+      "best": {
+       "iou": 0.008,
+       "ann_cover": 0.008,
+       "det_cover": 0.3
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 5,
+   "parent": 1,
+   "bbox": [
+    0,
+    0,
+    134,
+    89
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 1 annotations vs 0 detections, error_score 1.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 0,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 1,
+      "score": 1.0,
+      "best": {},
+      "det_conf": null
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 6,
+   "parent": 1,
+   "bbox": [
+    134,
+    0,
+    269,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 7,
+   "parent": 1,
+   "bbox": [
+    0,
+    89,
+    134,
+    179
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 1.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 1,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.652
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 1.0,
+      "det_conf": 0.652,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 8,
+   "parent": 1,
+   "bbox": [
+    134,
+    89,
+    269,
+    179
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 9,
+   "parent": 2,
+   "bbox": [
+    269,
+    0,
+    403,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 10,
+   "parent": 2,
+   "bbox": [
+    403,
+    0,
+    538,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 0 annotations vs 0 detections, error_score 0.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 0,
+    "issues": [],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 11,
+   "parent": 2,
+   "bbox": [
+    269,
+    89,
+    403,
+    179
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 1.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 1,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.317
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 1.0,
+      "det_conf": 0.317,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 12,
+   "parent": 2,
+   "bbox": [
+    403,
+    89,
+    538,
+    179
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 1 annotations vs 1 detections, error_score 0.33",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.3252,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 1,
+    "issues": [],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 13,
+   "parent": 3,
+   "bbox": [
+    0,
+    179,
+    134,
+    268
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 4 annotations vs 6 detections, error_score 1.00",
+   "latency_ms": 0.5,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 4,
+    "detections_in_crop": 6,
+    "issues": [
+     {
+      "type": "missing_annotation",
+      "detection": 4,
+      "score": 1.0,
+      "det_conf": 0.652,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 5,
+      "score": 0.722,
+      "det_conf": 0.957,
+      "best": {
+       "iou": 0.069,
+       "ann_cover": 0.487,
+       "det_cover": 0.075
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 14,
+   "parent": 3,
+   "bbox": [
+    134,
+    179,
+    269,
+    268
+   ],
+   "depth": 2,
+   "verdict": "UNDECIDED",
+   "cls": "person",
+   "reason": "at depth/size limit; model still wants more detail: borderline SAM3 compare: 3 annotations vs 4 detections, error_score 0.54",
+   "latency_ms": 0.3,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.5358,
+    "annotations_in_crop": 3,
+    "detections_in_crop": 4,
+    "issues": [
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 0.536,
+      "det_conf": 0.939,
+      "best": {
+       "iou": 0.116,
+       "ann_cover": 0.167,
+       "det_cover": 0.276
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 15,
+   "parent": 3,
+   "bbox": [
+    0,
+    268,
+    134,
+    358
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 0 annotations vs 1 detections, error_score 1.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 0,
+    "detections_in_crop": 1,
+    "issues": [
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 1.0,
+      "det_conf": 0.957,
+      "best": {}
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 16,
+   "parent": 3,
+   "bbox": [
+    134,
+    268,
+    269,
+    358
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 1 annotations vs 2 detections, error_score 0.58",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.5795,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 2,
+    "issues": [
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 0.58,
+      "det_conf": 0.939,
+      "best": {
+       "iou": 0.105,
+       "ann_cover": 0.167,
+       "det_cover": 0.221
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 17,
+   "parent": 4,
+   "bbox": [
+    269,
+    179,
+    403,
+    268
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 2 annotations vs 3 detections, error_score 1.00",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 2,
+    "detections_in_crop": 3,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 2,
+      "score": 1.0,
+      "best": {
+       "iou": 0.0,
+       "ann_cover": 0.0,
+       "det_cover": 0.0
+      },
+      "det_conf": 0.353
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 1,
+      "score": 0.799,
+      "det_conf": 0.353,
+      "best": {
+       "iou": 0.05,
+       "ann_cover": 0.054,
+       "det_cover": 0.394
+      }
+     },
+     {
+      "type": "missing_annotation",
+      "detection": 2,
+      "score": 0.942,
+      "det_conf": 0.317,
+      "best": {
+       "iou": 0.014,
+       "ann_cover": 0.015,
+       "det_cover": 0.3
+      }
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 18,
+   "parent": 4,
+   "bbox": [
+    403,
+    179,
+    538,
+    268
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "SAM3 compare: 2 annotations vs 3 detections, error_score 0.28",
+   "latency_ms": 0.1,
+   "at_limit": true,
+   "extra": {
+    "error_score": 0.2791,
+    "annotations_in_crop": 2,
+    "detections_in_crop": 3,
+    "issues": [],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 19,
+   "parent": 4,
+   "bbox": [
+    269,
+    268,
+    403,
+    358
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 1 annotations vs 0 detections, error_score 1.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 0,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 1,
+      "score": 1.0,
+      "best": {},
+      "det_conf": null
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  },
+  {
+   "id": 20,
+   "parent": 4,
+   "bbox": [
+    403,
+    268,
+    538,
+    358
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "SAM3 compare: 1 annotations vs 0 detections, error_score 1.00",
+   "latency_ms": 0.0,
+   "at_limit": true,
+   "extra": {
+    "error_score": 1.0,
+    "annotations_in_crop": 1,
+    "detections_in_crop": 0,
+    "issues": [
+     {
+      "type": "bad_annotation",
+      "annotation": 1,
+      "score": 1.0,
+      "best": {},
+      "det_conf": null
+     }
+    ],
+    "image_detections": 15
+   },
+   "children": []
+  }
+ ]
+}
