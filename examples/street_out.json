@@ -1,0 +1,488 @@
+{
+ "image": "examples/street.jpg",
+ "size": [
+  810,
+  1080
+ ],
+ "classes": [
+  "person",
+  "car"
+ ],
+ "backend": "detect",
+ "wall_s": 2.684,
+ "workers": 1,
+ "engine_threads": null,
+ "executor": "process",
+ "max_depth": 4,
+ "min_size": 64,
+ "min_depth": 0,
+ "prompt": null,
+ "nodes_total": 25,
+ "max_depth_reached": 3,
+ "verdict_counts": {
+  "MORE_DETAIL": 6,
+  "FAIL": 11,
+  "PASS": 8
+ },
+ "leaf_counts": {
+  "FAIL": 11,
+  "PASS": 8
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "bbox": [
+    0,
+    0,
+    810,
+    1080
+   ],
+   "depth": 0,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.77, ~28% of crop), partial -> localise",
+   "latency_ms": 114.7,
+   "forced": false,
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "bbox": [
+    0,
+    0,
+    405,
+    540
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.64, ~8% of crop), partial -> localise",
+   "latency_ms": 113.3,
+   "forced": false,
+   "children": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "bbox": [
+    405,
+    0,
+    810,
+    540
+   ],
+   "depth": 1,
+   "verdict": "FAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.54, ~56% of crop)",
+   "latency_ms": 95.3,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "bbox": [
+    0,
+    540,
+    405,
+    1080
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.56, ~34% of crop), partial -> localise",
+   "latency_ms": 100.0,
+   "forced": false,
+   "children": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "bbox": [
+    405,
+    540,
+    810,
+    1080
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.62, ~24% of crop), partial -> localise",
+   "latency_ms": 103.9,
+   "forced": false,
+   "children": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": 5,
+   "parent": 1,
+   "bbox": [
+    0,
+    0,
+    202,
+    270
+   ],
+   "depth": 2,
+   "verdict": "MORE_DETAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.50, ~11% of crop), partial -> localise",
+   "latency_ms": 114.2,
+   "forced": false,
+   "children": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 6,
+   "parent": 1,
+   "bbox": [
+    202,
+    0,
+    405,
+    270
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 101.3,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 7,
+   "parent": 1,
+   "bbox": [
+    0,
+    270,
+    202,
+    540
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.68, ~98% of crop)",
+   "latency_ms": 95.8,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 8,
+   "parent": 1,
+   "bbox": [
+    202,
+    270,
+    405,
+    540
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 80.1,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 9,
+   "parent": 3,
+   "bbox": [
+    0,
+    540,
+    202,
+    810
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.54, ~97% of crop)",
+   "latency_ms": 196.0,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 10,
+   "parent": 3,
+   "bbox": [
+    202,
+    540,
+    405,
+    810
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.62, ~93% of crop)",
+   "latency_ms": 114.5,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 11,
+   "parent": 3,
+   "bbox": [
+    0,
+    810,
+    202,
+    1080
+   ],
+   "depth": 2,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.59, ~20% of crop), partial -> localise",
+   "latency_ms": 112.1,
+   "forced": false,
+   "children": [
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": 12,
+   "parent": 3,
+   "bbox": [
+    202,
+    810,
+    405,
+    1080
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.77, ~98% of crop)",
+   "latency_ms": 76.3,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 13,
+   "parent": 4,
+   "bbox": [
+    405,
+    540,
+    607,
+    810
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 96.6,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 14,
+   "parent": 4,
+   "bbox": [
+    607,
+    540,
+    810,
+    810
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.61, ~52% of crop)",
+   "latency_ms": 102.0,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 15,
+   "parent": 4,
+   "bbox": [
+    405,
+    810,
+    607,
+    1080
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 56.8,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 16,
+   "parent": 4,
+   "bbox": [
+    607,
+    810,
+    810,
+    1080
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.67, ~99% of crop)",
+   "latency_ms": 77.4,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 17,
+   "parent": 5,
+   "bbox": [
+    0,
+    0,
+    101,
+    135
+   ],
+   "depth": 3,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 69.9,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 18,
+   "parent": 5,
+   "bbox": [
+    101,
+    0,
+    202,
+    135
+   ],
+   "depth": 3,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 79.3,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 19,
+   "parent": 5,
+   "bbox": [
+    0,
+    135,
+    101,
+    270
+   ],
+   "depth": 3,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.84, ~97% of crop)",
+   "latency_ms": 68.8,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 20,
+   "parent": 5,
+   "bbox": [
+    101,
+    135,
+    202,
+    270
+   ],
+   "depth": 3,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 87.4,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 21,
+   "parent": 11,
+   "bbox": [
+    0,
+    810,
+    101,
+    945
+   ],
+   "depth": 3,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "person detected (score 0.61, ~39% of crop)",
+   "latency_ms": 100.9,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 22,
+   "parent": 11,
+   "bbox": [
+    101,
+    810,
+    202,
+    945
+   ],
+   "depth": 3,
+   "verdict": "FAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.65, ~99% of crop)",
+   "latency_ms": 81.0,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 23,
+   "parent": 11,
+   "bbox": [
+    0,
+    945,
+    101,
+    1080
+   ],
+   "depth": 3,
+   "verdict": "FAIL",
+   "cls": "car",
+   "reason": "car detected (score 0.47, ~88% of crop)",
+   "latency_ms": 70.8,
+   "forced": true,
+   "children": []
+  },
+  {
+   "id": 24,
+   "parent": 11,
+   "bbox": [
+    101,
+    945,
+    202,
+    1080
+   ],
+   "depth": 3,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 65.9,
+   "forced": true,
+   "children": []
+  }
+ ]
+}

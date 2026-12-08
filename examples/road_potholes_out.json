@@ -1,0 +1,196 @@
+{
+ "image": "examples/road_potholes.jpg",
+ "size": [
+  1280,
+  960
+ ],
+ "classes": [
+  "pothole",
+  "crack"
+ ],
+ "backend": "detect",
+ "wall_s": 1.083,
+ "workers": 1,
+ "engine_threads": null,
+ "executor": "process",
+ "max_depth": 4,
+ "min_size": 64,
+ "min_depth": 2,
+ "prompt": null,
+ "nodes_total": 9,
+ "max_depth_reached": 2,
+ "verdict_counts": {
+  "MORE_DETAIL": 2,
+  "FAIL": 4,
+  "PASS": 3
+ },
+ "leaf_counts": {
+  "FAIL": 4,
+  "PASS": 3
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "bbox": [
+    0,
+    0,
+    1280,
+    960
+   ],
+   "depth": 0,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: no requested class detected",
+   "latency_ms": 80.4,
+   "forced": false,
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "bbox": [
+    0,
+    0,
+    640,
+    480
+   ],
+   "depth": 1,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.78, ~100% of crop)",
+   "latency_ms": 167.1,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "bbox": [
+    640,
+    0,
+    1280,
+    480
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: no requested class detected",
+   "latency_ms": 82.2,
+   "forced": false,
+   "children": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "bbox": [
+    0,
+    480,
+    640,
+    960
+   ],
+   "depth": 1,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.80, ~100% of crop)",
+   "latency_ms": 66.6,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "bbox": [
+    640,
+    480,
+    1280,
+    960
+   ],
+   "depth": 1,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.75, ~58% of crop)",
+   "latency_ms": 95.1,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 5,
+   "parent": 2,
+   "bbox": [
+    640,
+    0,
+    960,
+    240
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 77.7,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 6,
+   "parent": 2,
+   "bbox": [
+    960,
+    0,
+    1280,
+    240
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 97.1,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 7,
+   "parent": 2,
+   "bbox": [
+    640,
+    240,
+    960,
+    480
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.85, ~100% of crop)",
+   "latency_ms": 91.4,
+   "forced": false,
+   "children": []
+  },
+  {
+   "id": 8,
+   "parent": 2,
+   "bbox": [
+    960,
+    240,
+    1280,
+    480
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 72.9,
+   "forced": false,
+   "children": []
+  }
+ ]
+}
