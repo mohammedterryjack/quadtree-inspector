@@ -1,0 +1,44 @@
+{
+ "image": "../person2-0/crowdhuman_273271_1bb16000e7a389a3.jpg",
+ "classes": [
+  "person"
+ ],
+ "annotations": [
+  {
+   "bbox": [
+    152.0,
+    162.1,
+    342.0,
+    440
+   ],
+   "class": "person"
+  },
+  {
+   "bbox": [
+    0,
+    157.9,
+    82.8,
+    440
+   ],
+   "class": "person"
+  },
+  {
+   "bbox": [
+    277.5,
+    178.9,
+    375.5,
+    328.1
+   ],
+   "class": "person"
+  },
+  {
+   "bbox": [
+    474.0,
+    105.0,
+    660.0,
+    440.0
+   ],
+   "class": "person"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass, field, asdict
 from PIL import Image, ImageOps
 
-from .agent import MirageAgent
+from .agent import JevAgent, MirageAgent
 
 Box = tuple[int, int, int, int]
 
@@ -21,7 +21,8 @@ class Node:
     cls: str | None = None
     reason: str = ""
     latency_ms: float = 0.0
-    forced: bool = False
+    at_limit: bool = False
+    extra: dict | None = None
     children: list[int] = field(default_factory=list)
 
     def trace(self) -> dict:
@@ -49,36 +50,49 @@ def can_split(b: Box, min_size: int) -> bool:
 _ctx: dict = {}
 
 
-def _init(path, agent_kwargs, classes, engine_threads=None):
+def _init(path, agent_kwargs, classes, engine_threads=None, annotations=None):
     if engine_threads is not None:  # 0 = engine's automatic count (default)
         import cactus
         cactus.set_threads(engine_threads)
-    _ctx.update(agent=MirageAgent(**agent_kwargs), image=load_image(path), classes=classes)
+    kw = dict(agent_kwargs)
+    agent = JevAgent(**kw) if kw.pop("backend") == "jev" else MirageAgent(**agent_kwargs)
+    _ctx.update(agent=agent, image=load_image(path), classes=classes, annotations=annotations)
 
 
 def _run(task):
-    bbox, depth, force = task
+    bbox, depth = task
     im = _ctx["image"]
     W, H = im.size
     pos = ((bbox[0] + bbox[2]) / 2 / W, (bbox[1] + bbox[3]) / 2 / H)
-    return _ctx["agent"].inspect(im.crop(bbox), _ctx["classes"], position=pos, depth=depth, force=force)
+    kw = {}
+    if _ctx["annotations"] is not None:
+        kw = dict(annotations=_ctx["annotations"], origin=bbox[:2])
+    return _ctx["agent"].inspect(im.crop(bbox), _ctx["classes"], position=pos, depth=depth, **kw)
 
 
 def run_tree(path: str, classes: list[str], agent_kwargs: dict, *, max_depth: int = 3,
-             min_size: int = 64, min_depth: int = 0, workers: int = 1, engine_threads: int | None = None, executor: str = "process"):
-    """Returns (nodes, size, wall_seconds). workers=1 runs serially in this process."""
+             min_size: int = 64, min_depth: int = 0, workers: int = 1, engine_threads: int | None = None, executor: str = "process",
+             annotations=None, reuse_agent=None):
+    """Returns (nodes, size, wall_seconds). workers=1 runs serially in this process.
+    Hard limits: a node at max_depth or too small to split never splits; if the model still
+    answers MORE_DETAIL there, the node is UNDECIDED."""
+    if agent_kwargs.get("backend") == "jev" and workers != 1:
+        raise ValueError("jev backend runs one MLX model process only (workers must be 1)")
     size = load_image(path).size
     root = Node(0, None, (0, 0, *size), 0)
     nodes, level = [root], [root]
     t0 = time.perf_counter()
-    if workers == 1:
-        _init(path, agent_kwargs, classes, engine_threads)
+    if workers == 1 and reuse_agent is not None:   # eval loops: keep one loaded model
+        _ctx.update(agent=reuse_agent, image=load_image(path), classes=classes, annotations=annotations)
+        pool, mapper = None, map
+    elif workers == 1:
+        _init(path, agent_kwargs, classes, engine_threads, annotations)
         pool, mapper = None, map
     elif executor == "process":
-        pool = ProcessPoolExecutor(workers, initializer=_init, initargs=(path, agent_kwargs, classes, engine_threads))
+        pool = ProcessPoolExecutor(workers, initializer=_init, initargs=(path, agent_kwargs, classes, engine_threads, annotations))
         mapper = pool.map
     elif executor == "thread":
-        _init(path, agent_kwargs, classes, engine_threads)  # threads share one agent (cactus serialises calls)
+        _init(path, agent_kwargs, classes, engine_threads, annotations)  # threads share one agent (cactus serialises calls)
         pool = ThreadPoolExecutor(workers)
         mapper = pool.map
     else:
@@ -87,13 +101,18 @@ def run_tree(path: str, classes: list[str], agent_kwargs: dict, *, max_depth: in
         while level:
             tasks = []
             for n in level:
-                n.forced = n.depth >= max_depth or not can_split(n.bbox, min_size)
-                tasks.append((n.bbox, n.depth, n.forced))
+                n.at_limit = n.depth >= max_depth or not can_split(n.bbox, min_size)
+                tasks.append((n.bbox, n.depth))
             nxt = []
             for n, r in zip(level, mapper(_run, tasks)):
                 n.verdict, n.cls, n.reason, n.latency_ms = r.verdict, r.cls, r.reason, round(r.latency_ms, 1)
-                if r.verdict == "PASS" and n.depth < min_depth:  # explicit user option, recorded in the trace
-                    n.verdict, n.reason = "MORE_DETAIL", f"forced split (min-depth {min_depth}); model said PASS: {r.reason}"
+                n.extra = r.extra
+                if n.verdict == "MORE_DETAIL" and n.at_limit:
+                    n.verdict = "UNDECIDED"   # hard limit reached: do not force PASS/FAIL
+                    n.reason = f"at depth/size limit; model still wants more detail: {r.reason}"
+                    continue
+                if r.verdict in ("PASS", "FAIL") and n.depth < min_depth:  # explicit user option, recorded in the trace
+                    n.verdict, n.reason = "MORE_DETAIL", f"forced split (min-depth {min_depth}); model said {r.verdict}: {r.reason}"
                 if n.verdict == "MORE_DETAIL":
                     for b in split(n.bbox):
                         c = Node(len(nodes), n.id, b, n.depth + 1)

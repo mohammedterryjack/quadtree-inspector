@@ -9,24 +9,25 @@
   "crack"
  ],
  "backend": "detect",
- "wall_s": 1.083,
+ "wall_s": 2.299,
  "workers": 1,
  "engine_threads": null,
  "executor": "process",
- "max_depth": 4,
+ "max_depth": 3,
  "min_size": 64,
  "min_depth": 2,
  "prompt": null,
- "nodes_total": 9,
- "max_depth_reached": 2,
+ "annotations_file": null,
+ "nodes_total": 25,
+ "max_depth_reached": 3,
  "verdict_counts": {
-  "MORE_DETAIL": 2,
-  "FAIL": 4,
-  "PASS": 3
+  "MORE_DETAIL": 6,
+  "PASS": 11,
+  "FAIL": 8
  },
  "leaf_counts": {
-  "FAIL": 4,
-  "PASS": 3
+  "PASS": 11,
+  "FAIL": 8
  },
  "nodes": [
   {
@@ -42,8 +43,9 @@
    "verdict": "MORE_DETAIL",
    "cls": null,
    "reason": "forced split (min-depth 2); model said PASS: no requested class detected",
-   "latency_ms": 80.4,
-   "forced": false,
+   "latency_ms": 72.9,
+   "at_limit": false,
+   "extra": null,
    "children": [
     1,
     2,
@@ -61,12 +63,18 @@
     480
    ],
    "depth": 1,
-   "verdict": "FAIL",
+   "verdict": "MORE_DETAIL",
    "cls": "crack",
-   "reason": "crack detected (score 0.78, ~100% of crop)",
-   "latency_ms": 167.1,
-   "forced": false,
-   "children": []
+   "reason": "forced split (min-depth 2); model said FAIL: crack detected (score 0.78, ~100% of crop)",
+   "latency_ms": 154.1,
+   "at_limit": false,
+   "extra": null,
+   "children": [
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "id": 2,
@@ -81,13 +89,14 @@
    "verdict": "MORE_DETAIL",
    "cls": null,
    "reason": "forced split (min-depth 2); model said PASS: no requested class detected",
-   "latency_ms": 82.2,
-   "forced": false,
+   "latency_ms": 77.4,
+   "at_limit": false,
+   "extra": null,
    "children": [
-    5,
-    6,
-    7,
-    8
+    9,
+    10,
+    11,
+    12
    ]
   },
   {
@@ -100,12 +109,18 @@
     960
    ],
    "depth": 1,
-   "verdict": "FAIL",
+   "verdict": "MORE_DETAIL",
    "cls": "crack",
-   "reason": "crack detected (score 0.80, ~100% of crop)",
-   "latency_ms": 66.6,
-   "forced": false,
-   "children": []
+   "reason": "forced split (min-depth 2); model said FAIL: crack detected (score 0.80, ~100% of crop)",
+   "latency_ms": 60.9,
+   "at_limit": false,
+   "extra": null,
+   "children": [
+    13,
+    14,
+    15,
+    16
+   ]
   },
   {
    "id": 4,
@@ -117,15 +132,98 @@
     960
    ],
    "depth": 1,
-   "verdict": "FAIL",
+   "verdict": "MORE_DETAIL",
    "cls": "crack",
-   "reason": "crack detected (score 0.75, ~58% of crop)",
-   "latency_ms": 95.1,
-   "forced": false,
-   "children": []
+   "reason": "forced split (min-depth 2); model said FAIL: crack detected (score 0.75, ~58% of crop)",
+   "latency_ms": 89.5,
+   "at_limit": false,
+   "extra": null,
+   "children": [
+    17,
+    18,
+    19,
+    20
+   ]
   },
   {
    "id": 5,
+   "parent": 1,
+   "bbox": [
+    0,
+    0,
+    320,
+    240
+   ],
+   "depth": 2,
+   "verdict": "MORE_DETAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.46, ~3% of crop), partial -> localise",
+   "latency_ms": 71.6,
+   "at_limit": false,
+   "extra": null,
+   "children": [
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": 6,
+   "parent": 1,
+   "bbox": [
+    320,
+    0,
+    640,
+    240
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 67.5,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 7,
+   "parent": 1,
+   "bbox": [
+    0,
+    240,
+    320,
+    480
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "pothole",
+   "reason": "pothole detected (score 0.66, ~99% of crop)",
+   "latency_ms": 132.6,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 8,
+   "parent": 1,
+   "bbox": [
+    320,
+    240,
+    640,
+    480
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.73, ~100% of crop)",
+   "latency_ms": 73.9,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 9,
    "parent": 2,
    "bbox": [
     640,
@@ -137,12 +235,13 @@
    "verdict": "PASS",
    "cls": null,
    "reason": "no requested class detected",
-   "latency_ms": 77.7,
-   "forced": false,
+   "latency_ms": 70.5,
+   "at_limit": false,
+   "extra": null,
    "children": []
   },
   {
-   "id": 6,
+   "id": 10,
    "parent": 2,
    "bbox": [
     960,
@@ -154,12 +253,13 @@
    "verdict": "PASS",
    "cls": null,
    "reason": "no requested class detected",
-   "latency_ms": 97.1,
-   "forced": false,
+   "latency_ms": 91.8,
+   "at_limit": false,
+   "extra": null,
    "children": []
   },
   {
-   "id": 7,
+   "id": 11,
    "parent": 2,
    "bbox": [
     640,
@@ -171,12 +271,13 @@
    "verdict": "FAIL",
    "cls": "crack",
    "reason": "crack detected (score 0.85, ~100% of crop)",
-   "latency_ms": 91.4,
-   "forced": false,
+   "latency_ms": 87.2,
+   "at_limit": false,
+   "extra": null,
    "children": []
   },
   {
-   "id": 8,
+   "id": 12,
    "parent": 2,
    "bbox": [
     960,
@@ -188,8 +289,225 @@
    "verdict": "PASS",
    "cls": null,
    "reason": "no requested class detected",
-   "latency_ms": 72.9,
-   "forced": false,
+   "latency_ms": 68.9,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 13,
+   "parent": 3,
+   "bbox": [
+    0,
+    480,
+    320,
+    720
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.77, ~99% of crop)",
+   "latency_ms": 74.8,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 14,
+   "parent": 3,
+   "bbox": [
+    320,
+    480,
+    640,
+    720
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 73.9,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 15,
+   "parent": 3,
+   "bbox": [
+    0,
+    720,
+    320,
+    960
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.82, ~100% of crop)",
+   "latency_ms": 68.4,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 16,
+   "parent": 3,
+   "bbox": [
+    320,
+    720,
+    640,
+    960
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 62.2,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 17,
+   "parent": 4,
+   "bbox": [
+    640,
+    480,
+    960,
+    720
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 76.6,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 18,
+   "parent": 4,
+   "bbox": [
+    960,
+    480,
+    1280,
+    720
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 82.6,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 19,
+   "parent": 4,
+   "bbox": [
+    640,
+    720,
+    960,
+    960
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 70.6,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 20,
+   "parent": 4,
+   "bbox": [
+    960,
+    720,
+    1280,
+    960
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.66, ~99% of crop)",
+   "latency_ms": 77.2,
+   "at_limit": false,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 21,
+   "parent": 5,
+   "bbox": [
+    0,
+    0,
+    160,
+    120
+   ],
+   "depth": 3,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 67.9,
+   "at_limit": true,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 22,
+   "parent": 5,
+   "bbox": [
+    160,
+    0,
+    320,
+    120
+   ],
+   "depth": 3,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "no requested class detected",
+   "latency_ms": 63.0,
+   "at_limit": true,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 23,
+   "parent": 5,
+   "bbox": [
+    0,
+    120,
+    160,
+    240
+   ],
+   "depth": 3,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.80, ~100% of crop)",
+   "latency_ms": 59.6,
+   "at_limit": true,
+   "extra": null,
+   "children": []
+  },
+  {
+   "id": 24,
+   "parent": 5,
+   "bbox": [
+    160,
+    120,
+    320,
+    240
+   ],
+   "depth": 3,
+   "verdict": "FAIL",
+   "cls": "crack",
+   "reason": "crack detected (score 0.72, ~100% of crop)",
+   "latency_ms": 74.3,
+   "at_limit": true,
+   "extra": null,
    "children": []
   }
  ]

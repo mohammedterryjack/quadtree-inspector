@@ -3,6 +3,10 @@ name = "quadtree-inspector"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "boto3>=1.44.20",
     "cactus-compute>=4.3.1",
+    "mlx-vlm>=0.8.4",
     "pillow>=13.0.0",
+    "torch>=2.8",
+    "torchvision>=0.29.2",
 ]

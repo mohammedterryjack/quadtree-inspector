@@ -1,0 +1,611 @@
+{
+ "row": {
+  "variant": "widerperson_000810__original",
+  "nodes": 21,
+  "depth": 2,
+  "PASS": 15,
+  "FAIL": 1,
+  "MORE": 5,
+  "UNDECIDED": 0,
+  "wall_s": 11.6,
+  "broken_area_FAIL_pct": null,
+  "clean_area_PASS_pct": 93.8,
+  "undecided_area_pct": 0.0,
+  "break_recall": null
+ },
+ "gt": [],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "bbox": [
+    0,
+    0,
+    538,
+    358
+   ],
+   "depth": 0,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: A (A 0.62 B 0.37 C 0.01), 12 boxes in crop",
+   "latency_ms": 819.2,
+   "at_limit": false,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.617,
+     "B": 0.3742,
+     "C": 0.0088
+    },
+    "abc_mass": 0.8782,
+    "boxes_in_crop": 12
+   },
+   "children": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "bbox": [
+    0,
+    0,
+    269,
+    179
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: A (A 0.79 B 0.20 C 0.01), 0 boxes in crop",
+   "latency_ms": 501.4,
+   "at_limit": false,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.7902,
+     "B": 0.1998,
+     "C": 0.0099
+    },
+    "abc_mass": 0.8696,
+    "boxes_in_crop": 0
+   },
+   "children": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "bbox": [
+    269,
+    0,
+    538,
+    179
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: B (A 0.47 B 0.53 C 0.00), 2 boxes in crop",
+   "latency_ms": 549.1,
+   "at_limit": false,
+   "extra": {
+    "choice": "B",
+    "probs": {
+     "A": 0.4666,
+     "B": 0.5288,
+     "C": 0.0046
+    },
+    "abc_mass": 0.8686,
+    "boxes_in_crop": 2
+   },
+   "children": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "bbox": [
+    0,
+    179,
+    269,
+    358
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": "person",
+   "reason": "forced split (min-depth 2); model said FAIL: B (A 0.40 B 0.59 C 0.01), 8 boxes in crop",
+   "latency_ms": 702.9,
+   "at_limit": false,
+   "extra": {
+    "choice": "B",
+    "probs": {
+     "A": 0.4035,
+     "B": 0.587,
+     "C": 0.0095
+    },
+    "abc_mass": 0.8607,
+    "boxes_in_crop": 8
+   },
+   "children": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "bbox": [
+    269,
+    179,
+    538,
+    358
+   ],
+   "depth": 1,
+   "verdict": "MORE_DETAIL",
+   "cls": null,
+   "reason": "forced split (min-depth 2); model said PASS: A (A 0.53 B 0.47 C 0.01), 4 boxes in crop",
+   "latency_ms": 580.5,
+   "at_limit": false,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.5281,
+     "B": 0.466,
+     "C": 0.0059
+    },
+    "abc_mass": 0.8581,
+    "boxes_in_crop": 4
+   },
+   "children": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": 5,
+   "parent": 1,
+   "bbox": [
+    0,
+    0,
+    134,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.85 B 0.15 C 0.00), 0 boxes in crop",
+   "latency_ms": 496.2,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.8506,
+     "B": 0.1478,
+     "C": 0.0016
+    },
+    "abc_mass": 0.9262,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 6,
+   "parent": 1,
+   "bbox": [
+    134,
+    0,
+    269,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.87 B 0.13 C 0.00), 0 boxes in crop",
+   "latency_ms": 497.2,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.8659,
+     "B": 0.1328,
+     "C": 0.0013
+    },
+    "abc_mass": 0.9474,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 7,
+   "parent": 1,
+   "bbox": [
+    0,
+    89,
+    134,
+    179
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.70 B 0.29 C 0.01), 0 boxes in crop",
+   "latency_ms": 495.5,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.702,
+     "B": 0.2926,
+     "C": 0.0054
+    },
+    "abc_mass": 0.8438,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 8,
+   "parent": 1,
+   "bbox": [
+    134,
+    89,
+    269,
+    179
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.70 B 0.29 C 0.00), 0 boxes in crop",
+   "latency_ms": 498.9,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.7035,
+     "B": 0.2933,
+     "C": 0.0033
+    },
+    "abc_mass": 0.8908,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 9,
+   "parent": 2,
+   "bbox": [
+    269,
+    0,
+    403,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.90 B 0.10 C 0.00), 0 boxes in crop",
+   "latency_ms": 497.2,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.9026,
+     "B": 0.0951,
+     "C": 0.0022
+    },
+    "abc_mass": 0.9419,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 10,
+   "parent": 2,
+   "bbox": [
+    403,
+    0,
+    538,
+    89
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.89 B 0.11 C 0.00), 0 boxes in crop",
+   "latency_ms": 498.2,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.8923,
+     "B": 0.1066,
+     "C": 0.0012
+    },
+    "abc_mass": 0.9445,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 11,
+   "parent": 2,
+   "bbox": [
+    269,
+    89,
+    403,
+    179
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.73 B 0.27 C 0.01), 0 boxes in crop",
+   "latency_ms": 498.6,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.727,
+     "B": 0.2674,
+     "C": 0.0056
+    },
+    "abc_mass": 0.8827,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 12,
+   "parent": 2,
+   "bbox": [
+    403,
+    89,
+    538,
+    179
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.65 B 0.35 C 0.00), 2 boxes in crop",
+   "latency_ms": 540.8,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.6496,
+     "B": 0.3477,
+     "C": 0.0027
+    },
+    "abc_mass": 0.8435,
+    "boxes_in_crop": 2
+   },
+   "children": []
+  },
+  {
+   "id": 13,
+   "parent": 3,
+   "bbox": [
+    0,
+    179,
+    134,
+    268
+   ],
+   "depth": 2,
+   "verdict": "FAIL",
+   "cls": "person",
+   "reason": "B (A 0.32 B 0.68 C 0.00), 5 boxes in crop",
+   "latency_ms": 622.1,
+   "at_limit": true,
+   "extra": {
+    "choice": "B",
+    "probs": {
+     "A": 0.3195,
+     "B": 0.6764,
+     "C": 0.004
+    },
+    "abc_mass": 0.7394,
+    "boxes_in_crop": 5
+   },
+   "children": []
+  },
+  {
+   "id": 14,
+   "parent": 3,
+   "bbox": [
+    134,
+    179,
+    269,
+    268
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.75 B 0.24 C 0.00), 4 boxes in crop",
+   "latency_ms": 616.3,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.7515,
+     "B": 0.244,
+     "C": 0.0045
+    },
+    "abc_mass": 0.7248,
+    "boxes_in_crop": 4
+   },
+   "children": []
+  },
+  {
+   "id": 15,
+   "parent": 3,
+   "bbox": [
+    0,
+    268,
+    134,
+    358
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.75 B 0.24 C 0.00), 1 boxes in crop",
+   "latency_ms": 531.9,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.7537,
+     "B": 0.2447,
+     "C": 0.0016
+    },
+    "abc_mass": 0.8631,
+    "boxes_in_crop": 1
+   },
+   "children": []
+  },
+  {
+   "id": 16,
+   "parent": 3,
+   "bbox": [
+    134,
+    268,
+    269,
+    358
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.56 B 0.44 C 0.00), 2 boxes in crop",
+   "latency_ms": 538.9,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.5612,
+     "B": 0.437,
+     "C": 0.0018
+    },
+    "abc_mass": 0.9151,
+    "boxes_in_crop": 2
+   },
+   "children": []
+  },
+  {
+   "id": 17,
+   "parent": 4,
+   "bbox": [
+    269,
+    179,
+    403,
+    268
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.73 B 0.27 C 0.00), 1 boxes in crop",
+   "latency_ms": 534.5,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.7296,
+     "B": 0.2684,
+     "C": 0.002
+    },
+    "abc_mass": 0.5623,
+    "boxes_in_crop": 1
+   },
+   "children": []
+  },
+  {
+   "id": 18,
+   "parent": 4,
+   "bbox": [
+    403,
+    179,
+    538,
+    268
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.56 B 0.43 C 0.01), 3 boxes in crop",
+   "latency_ms": 578.0,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.5571,
+     "B": 0.4339,
+     "C": 0.009
+    },
+    "abc_mass": 0.7239,
+    "boxes_in_crop": 3
+   },
+   "children": []
+  },
+  {
+   "id": 19,
+   "parent": 4,
+   "bbox": [
+    269,
+    268,
+    403,
+    358
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.75 B 0.24 C 0.01), 0 boxes in crop",
+   "latency_ms": 496.7,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.7511,
+     "B": 0.2438,
+     "C": 0.0051
+    },
+    "abc_mass": 0.8809,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  },
+  {
+   "id": 20,
+   "parent": 4,
+   "bbox": [
+    403,
+    268,
+    538,
+    358
+   ],
+   "depth": 2,
+   "verdict": "PASS",
+   "cls": null,
+   "reason": "A (A 0.83 B 0.16 C 0.01), 0 boxes in crop",
+   "latency_ms": 498.1,
+   "at_limit": true,
+   "extra": {
+    "choice": "A",
+    "probs": {
+     "A": 0.8278,
+     "B": 0.163,
+     "C": 0.0092
+    },
+    "abc_mass": 0.8345,
+    "boxes_in_crop": 0
+   },
+   "children": []
+  }
+ ]
+}

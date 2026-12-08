@@ -1,3 +1,5 @@
 scratch/
 .venv/
 __pycache__/
+models/
+data/person2-0/*.jpg
